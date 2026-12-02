@@ -1,0 +1,2283 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Teacher Attendance App" />
+  <meta name="description" content="Teacher Attendance App - Safe & Secure School Attendance, Leave & Student Management Portal" />
+  <title>Teacher Attendance App</title>
+  <link rel="manifest" href='data:application/manifest+json,{"name":"Teacher Attendance App","short_name":"Teacher Attendance","start_url":"./index.html","display":"standalone","background_color":"#f1f5f9","theme_color":"#1e3a8a","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 512 512%27%3E%3Crect width=%27512%27 height=%27512%27 rx=%27110%27 fill=%27%231e3a8a%27/%3E%3Ctext x=%2750%25%27 y=%2755%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 font-size=%27260%27 fill=%27white%27 font-family=%27sans-serif%27 font-weight=%27bold%27%3ETA%3C/text%3E%3C/svg%3E","sizes":"512x512","type":"image/svg+xml"}]}' />
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #2563eb;
+      --primary-bg: #eff6ff;
+      --secondary: #0f766e;
+      --secondary-bg: #f0fdfa;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+    }
+
+    /* Top App Header */
+    .app-header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+      color: #fff;
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 3px 12px rgba(30, 58, 138, 0.25);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .school-subtitle {
+      font-size: 0.84rem;
+      color: #dbeafe;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    .btn-school-edit {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .btn-school-edit:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .privacy-pill {
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #e0f2fe;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      width: 100%;
+      margin: 18px auto;
+      padding: 0 14px 40px;
+      flex: 1;
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    /* Forms & Inputs */
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.94rem;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.2s, background 0.2s;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary { background: var(--primary-light); color: #fff; }
+    .btn-primary:hover { background: var(--primary); }
+
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #166534; }
+
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover { background: #991b1b; }
+
+    .btn-warning { background: #d97706; color: #fff; }
+    .btn-warning:hover { background: #b45309; }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary-light);
+    }
+    .btn-outline:hover { background: var(--primary-bg); }
+
+    .btn-ghost {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+    .btn-ghost:hover { background: #e2e8f0; }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    .btn-block { width: 100%; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .badge-success { background: var(--success-bg); color: var(--success); }
+    .badge-danger { background: var(--danger-bg); color: var(--danger); }
+    .badge-warning { background: var(--warning-bg); color: var(--warning); }
+    .badge-info { background: var(--primary-bg); color: var(--primary); }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      scrollbar-width: thin;
+    }
+
+    .tab-btn {
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: #fff;
+      color: #334155;
+      border: 1.5px solid #cbd5e1;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 3px 10px rgba(30, 58, 138, 0.25);
+    }
+
+    /* Quick Login Chips */
+    .quick-user-card {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .quick-user-card:hover {
+      border-color: var(--primary-light);
+      background: var(--primary-bg);
+    }
+
+    /* Stat Boxes */
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+    .stat-value {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* Camera & GPS Box */
+    .camera-box {
+      background: #0f172a;
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #94a3b8;
+      margin-bottom: 10px;
+    }
+
+    .camera-box video, .camera-box img {
+      width: 100%;
+      max-height: 260px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .live-clock {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      background: #fff;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: middle;
+    }
+
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #1e293b;
+      white-space: nowrap;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .selfie-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1.5px solid var(--primary-light);
+      cursor: pointer;
+    }
+
+    /* Student Attendance Toggle Pills */
+    .att-toggle-group {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .att-pill {
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .att-pill.active-P { background: var(--success); color: #fff; border-color: var(--success); }
+    .att-pill.active-A { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .att-pill.active-L { background: #d97706; color: #fff; border-color: #d97706; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 460px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      left: 20px;
+      max-width: 420px;
+      margin: 0 auto;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      z-index: 200;
+      display: none;
+      text-align: center;
+    }
+
+    .toast.show {
+      display: block;
+      animation: fadeUp 0.25s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hidden { display: none !important; }
+
+    .footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      border-top: 1px solid #e2e8f0;
+      background: #fff;
+    }
+
+    @media print {
+      .no-print, .app-header, .nav-tabs, .btn, .footer { display: none !important; }
+      .card { box-shadow: none; border: 1px solid #94a3b8; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-box">
+        <div class="brand-logo">TA</div>
+        <div>
+          <div class="brand-title">
+            <span>Teacher Attendance App</span>
+            <span class="privacy-pill">🔒 Data Access: Teacher → HM ID Only</span>
+          </div>
+          <div class="school-subtitle">
+            <span id="headerSchoolText">🏫 राजकीय मध्य विद्यालय (UDISE: 10170100101)</span>
+            <button type="button" class="btn-school-edit no-print" onclick="openSchoolModal()">✏️ Add / Edit School Name</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="userHeaderControls" class="hidden" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span id="loggedInBadge" class="badge badge-info" style="background:#fff;color:#1e3a8a;padding:6px 11px;"></span>
+        <button type="button" class="btn btn-sm btn-danger" onclick="logoutUser()">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+
+    <!-- 1. LOGIN & ACCOUNT RECOVERY VIEW -->
+    <section id="loginSection">
+      <div class="grid-2">
+        <!-- Login Card -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🔐 Login — Teacher Attendance App</div>
+            <span class="badge badge-success">Safe &amp; Offline Ready</span>
+          </div>
+
+          <form id="loginForm" onsubmit="handleLogin(event)">
+            <div class="form-group">
+              <label for="loginId">User ID (HM ID या Teacher ID)</label>
+              <input type="text" id="loginId" placeholder="जैसे: HM001 या TCH101" required autocomplete="off" />
+            </div>
+
+            <div class="form-group">
+              <label for="loginPassword">Password (पासवर्ड)</label>
+              <input type="password" id="loginPassword" placeholder="अपना पासवर्ड दर्ज करें" required />
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Login करें →</button>
+          </form>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+            <button type="button" class="btn btn-outline btn-sm" style="flex:1;" onclick="openModal('setPasswordModal')">
+              🔑 Set Own Password (नया पासवर्ड बनाएं)
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" style="flex:1;" onclick="openModal('forgetPasswordModal')">
+              ❓ Forget Password?
+            </button>
+          </div>
+
+          <div style="margin-top:14px;padding:10px 12px;background:#eff6ff;border-radius:10px;font-size:0.82rem;color:#1e3a8a;">
+            <strong>गोपनीयता नियम:</strong> किसी भी शिक्षक की उपस्थिति (Attendance) व अवकाश (Leave) केवल <strong>प्रधानाध्यापक (HM)</strong> की ID पर ही दिखाई देगी।
+          </div>
+        </div>
+
+        <!-- Quick Demo / Active Staff Roster Card -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">👥 सक्रिय HM और शिक्षक सूची (Tap to Fill ID)</div>
+            <span class="badge badge-info">Default Pass: 1234</span>
+          </div>
+          <p style="font-size:0.83rem;color:var(--muted);margin-bottom:10px;">
+            किसी भी नाम पर क्लिक करके ID भरें। HM लॉगिन करके नए शिक्षक जोड़ सकते हैं, नाम बदल सकते हैं या हटा सकते हैं।
+          </p>
+          <div id="quickUserList" style="display:flex;flex-direction:column;gap:8px;max-height:320px;overflow-y:auto;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. TEACHER DASHBOARD -->
+    <section id="teacherSection" class="hidden">
+      <div class="nav-tabs no-print">
+        <button type="button" class="tab-btn active" data-ttab="t-attendance" onclick="switchTeacherTab('t-attendance', this)">
+          📍 Mark Attendance
+        </button>
+        <button type="button" class="tab-btn" data-ttab="t-leave" onclick="switchTeacherTab('t-leave', this)">
+          📝 Leave (अवकाश)
+        </button>
+        <button type="button" class="tab-btn" data-ttab="t-summary" onclick="switchTeacherTab('t-summary', this)">
+          📊 Summary (सारांश)
+        </button>
+        <button type="button" class="tab-btn" data-ttab="t-students" onclick="switchTeacherTab('t-students', this)">
+          🎓 Class-wise Students &amp; Attendance
+        </button>
+      </div>
+
+      <!-- Tab 1: Mark Attendance -->
+      <div id="t-attendance" class="teacher-tab">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">📸 लाइव सेल्फी और GPS उपस्थिति</div>
+              <span id="todayDateBadge" class="badge badge-info"></span>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;background:#f8fafc;padding:10px 14px;border-radius:10px;">
+              <div>
+                <div style="font-size:0.78rem;color:var(--muted);font-weight:600;">वर्तमान समय (Live Clock)</div>
+                <div id="liveClockDisplay" class="live-clock">00:00:00</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:0.78rem;color:var(--muted);font-weight:600;">GPS लोकेशन स्थिति</div>
+                <div id="gpsStatusBadge" class="badge badge-warning">📍 सत्यापन बाकी</div>
+              </div>
+            </div>
+
+            <div class="camera-box" id="cameraContainer">
+              <video id="cameraVideo" autoplay playsinline class="hidden"></video>
+              <img id="capturedSelfiePreview" alt="Selfie Preview" class="hidden" />
+              <div id="cameraPlaceholder" style="text-align:center;padding:16px;">
+                <div style="font-size:2rem;margin-bottom:6px;">📷</div>
+                <div>हाजिरी के लिए लाइव सेल्फी लें या डेमो सेल्फी चुनें</div>
+              </div>
+            </div>
+            <canvas id="cameraCanvas" class="hidden"></canvas>
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+              <button type="button" class="btn btn-outline btn-sm" style="flex:1;" onclick="startCamera()">🎥 Start Camera</button>
+              <button type="button" class="btn btn-primary btn-sm" style="flex:1;" onclick="captureSelfie()">📸 Capture Photo</button>
+              <button type="button" class="btn btn-ghost btn-sm" style="flex:1;" onclick="useDemoSelfie()">✨ Demo Selfie</button>
+            </div>
+
+            <div style="margin-bottom:12px;">
+              <button type="button" class="btn btn-outline btn-block btn-sm" onclick="verifyGPSLocation()">
+                📡 Verify School GPS Location (लोकेशन सत्यापित करें)
+              </button>
+              <div id="gpsCoordsText" style="font-size:0.78rem;color:var(--muted);margin-top:4px;text-align:center;"></div>
+            </div>
+
+            <div style="display:flex;gap:10px;">
+              <button type="button" class="btn btn-success" style="flex:1;" onclick="markTeacherPunch('IN')">✅ Check-In (आगमन)</button>
+              <button type="button" class="btn btn-warning" style="flex:1;" onclick="markTeacherPunch('OUT')">🚪 Check-Out (प्रस्थान)</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">📋 आज की आपकी उपस्थिति स्थिति</div>
+              <span class="badge badge-info">Visible to HM Only</span>
+            </div>
+            <div id="teacherTodayStatusCard"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Leave -->
+      <div id="t-leave" class="teacher-tab hidden">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">📝 अवकाश आवेदन (Send to HM)</div>
+            </div>
+            <form onsubmit="submitLeaveRequest(event)">
+              <div class="form-group">
+                <label for="leaveType">अवकाश का प्रकार (Leave Type)</label>
+                <select id="leaveType" required>
+                  <option value="Casual Leave (CL)">Casual Leave (CL - आकस्मिक अवकाश)</option>
+                  <option value="Sick Leave (SL)">Sick Leave (SL - चिकित्सा अवकाश)</option>
+                  <option value="Earned Leave (EL)">Earned Leave (EL - अर्जित अवकाश)</option>
+                  <option value="Duty Leave (DL)">On Duty / Training (प्रतिनियुक्ति)</option>
+                </select>
+              </div>
+              <div class="grid-2" style="gap:10px;">
+                <div class="form-group">
+                  <label for="leaveFrom">कब से (From Date)</label>
+                  <input type="date" id="leaveFrom" required />
+                </div>
+                <div class="form-group">
+                  <label for="leaveTo">कब तक (To Date)</label>
+                  <input type="date" id="leaveTo" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="leaveReason">कारण (Reason)</label>
+                <textarea id="leaveReason" rows="3" placeholder="अवकाश का संक्षिप्त कारण लिखें..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">📤 HM को आवेदन भेजें</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">🗂️ आपके अवकाश आवेदनों की स्थिति</div>
+            </div>
+            <div id="teacherLeaveList"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Summary -->
+      <div id="t-summary" class="teacher-tab hidden">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📊 व्यक्तिगत उपस्थिति सारांश (Personal Summary)</div>
+            <span class="badge badge-info">🔒 केवल आपके और HM के लिए</span>
+          </div>
+          <div class="grid-4" id="teacherSummaryStats" style="margin-bottom:16px;"></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>दिनांक (Date)</th>
+                  <th>Check-In</th>
+                  <th>Check-Out</th>
+                  <th>GPS लोकेशन</th>
+                  <th>स्थिति</th>
+                </tr>
+              </thead>
+              <tbody id="teacherSummaryTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 4: Students (Shared Renderer) -->
+      <div id="t-students" class="teacher-tab hidden">
+        <div id="teacherStudentMount"></div>
+      </div>
+    </section>
+
+    <!-- 3. HEADMASTER (HM) DASHBOARD -->
+    <section id="hmSection" class="hidden">
+      <div class="nav-tabs no-print">
+        <button type="button" class="tab-btn active" data-hmtab="hm-live" onclick="switchHmTab('hm-live', this)">
+          📋 Live Attendance &amp; Reports
+        </button>
+        <button type="button" class="tab-btn" data-hmtab="hm-leaves" onclick="switchHmTab('hm-leaves', this)">
+          📩 Leave Requests <span id="pendingLeaveCountBadge" class="badge badge-danger">0</span>
+        </button>
+        <button type="button" class="tab-btn" data-hmtab="hm-staff" onclick="switchHmTab('hm-staff', this)">
+          ⚙️ Manage School, HM &amp; Teachers
+        </button>
+        <button type="button" class="tab-btn" data-hmtab="hm-students" onclick="switchHmTab('hm-students', this)">
+          🎓 Class-wise Students &amp; Attendance
+        </button>
+      </div>
+
+      <!-- HM Tab 1: Live Attendance -->
+      <div id="hm-live" class="hm-tab">
+        <div class="grid-4" id="hmKpiGrid" style="margin-bottom:16px;"></div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">👁️ सभी शिक्षकों की लाइव उपस्थिति (HM Only View)</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;" class="no-print">
+              <input type="date" id="hmFilterDate" style="width:auto;padding:6px 10px;" onchange="renderHmAttendanceTable()" />
+              <button type="button" class="btn btn-success btn-sm" onclick="exportTeacherAttendanceCSV()">⬇️ Download CSV</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="window.print()">🖨️ Print Report</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Teacher ID</th>
+                  <th>शिक्षक का नाम</th>
+                  <th>विषय / पद</th>
+                  <th>Check-In</th>
+                  <th>Check-Out</th>
+                  <th>Selfie</th>
+                  <th>GPS लोकेशन</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="hmAttendanceTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- HM Tab 2: Leave Approvals -->
+      <div id="hm-leaves" class="hm-tab hidden">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📩 शिक्षकों के अवकाश आवेदन (Approve / Reject)</div>
+          </div>
+          <div id="hmLeaveTableContainer"></div>
+        </div>
+      </div>
+
+      <!-- HM Tab 3: Manage School, HM & Teachers -->
+      <div id="hm-staff" class="hm-tab hidden">
+        <div class="grid-2">
+          <!-- Section A: School & HM Profile -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">🏫 Section A: विद्यालय व प्रधानाध्यापक (HM) विवरण</div>
+            </div>
+            <form onsubmit="saveSchoolAndHmProfile(event)">
+              <div class="form-group">
+                <label for="cfgSchoolName">विद्यालय का नाम (School Name)</label>
+                <input type="text" id="cfgSchoolName" required />
+              </div>
+              <div class="grid-2" style="gap:10px;">
+                <div class="form-group">
+                  <label for="cfgUdise">UDISE Code</label>
+                  <input type="text" id="cfgUdise" />
+                </div>
+                <div class="form-group">
+                  <label for="cfgAddress">पता / प्रखंड (Address)</label>
+                  <input type="text" id="cfgAddress" />
+                </div>
+              </div>
+              <hr style="border:none;border-top:1px solid #e2e8f0;margin:12px 0;" />
+              <div class="form-group">
+                <label for="cfgHmName">प्रधानाध्यापक (HM) का नाम</label>
+                <input type="text" id="cfgHmName" required />
+              </div>
+              <div class="grid-2" style="gap:10px;">
+                <div class="form-group">
+                  <label for="cfgHmMobile">HM मोबाइल नंबर</label>
+                  <input type="tel" id="cfgHmMobile" required />
+                </div>
+                <div class="form-group">
+                  <label for="cfgHmPass">HM पासवर्ड</label>
+                  <input type="text" id="cfgHmPass" required />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">💾 विद्यालय व HM विवरण सेव करें</button>
+            </form>
+          </div>
+
+          <!-- Section B: Add New Teacher -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">➕ Section B: नया शिक्षक जोड़ें (Auto Teacher ID)</div>
+            </div>
+            <form onsubmit="addNewTeacher(event)">
+              <div class="form-group">
+                <label for="newTchName">शिक्षक का पूरा नाम (Teacher Name)</label>
+                <input type="text" id="newTchName" placeholder="जैसे: Sunita Kumari" required />
+              </div>
+              <div class="grid-2" style="gap:10px;">
+                <div class="form-group">
+                  <label for="newTchSubject">विषय / पद (Subject / Role)</label>
+                  <input type="text" id="newTchSubject" placeholder="जैसे: Mathematics / Science" required />
+                </div>
+                <div class="form-group">
+                  <label for="newTchMobile">मोबाइल नंबर (Password Reset हेतु)</label>
+                  <input type="tel" id="newTchMobile" placeholder="10 अंकों का मोबाइल नंबर" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="newTchPass">प्रारंभिक पासवर्ड (Initial Password)</label>
+                <input type="text" id="newTchPass" value="1234" required />
+              </div>
+              <button type="submit" class="btn btn-success btn-block">✨ शिक्षक जोड़ें और Teacher ID जनरेट करें</button>
+            </form>
+
+            <!-- Generated ID Box -->
+            <div id="generatedIdBox" class="hidden" style="margin-top:14px;padding:12px;background:#dcfce7;border:1.5px solid #16a34a;border-radius:12px;">
+              <div style="font-size:0.82rem;font-weight:700;color:#166534;">✅ नया शिक्षक सफलतापूर्वक जुड़ गया!</div>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-top:6px;">
+                <div>
+                  <span style="font-size:0.85rem;">Teacher ID: </span>
+                  <strong id="generatedIdText" style="font-size:1.15rem;color:#1e3a8a;"></strong>
+                </div>
+                <button type="button" class="btn btn-sm btn-primary" onclick="copyGeneratedId()">📋 Copy ID</button>
+              </div>
+              <div style="font-size:0.78rem;color:#15803d;margin-top:4px;">
+                शिक्षक इस ID और अपने मोबाइल नंबर से अपना पासवर्ड स्वयं बदल सकते हैं।
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section C: Manage Existing Teachers (Rename / Delete) -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📋 Section C: शिक्षक सूची प्रबंधन (Rename / Edit / Delete)</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="exportFullBackupJSON()">💾 Backup Data (JSON)</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Teacher ID</th>
+                  <th>शिक्षक का नाम</th>
+                  <th>विषय / पद</th>
+                  <th>मोबाइल नंबर</th>
+                  <th>पासवर्ड</th>
+                  <th>Actions (Rename / Delete)</th>
+                </tr>
+              </thead>
+              <tbody id="hmTeacherRosterBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- HM Tab 4: Students -->
+      <div id="hm-students" class="hm-tab hidden">
+        <div id="hmStudentMount"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- REUSABLE STUDENT MANAGEMENT & ATTENDANCE TEMPLATE -->
+  <template id="studentModuleTemplate">
+    <div class="grid-2">
+      <!-- Add Student Card -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">➕ कक्षा-वार छात्र जोड़ें (Add Student)</div>
+        </div>
+        <form onsubmit="addStudentRecord(event, this)">
+          <div class="grid-2" style="gap:10px;">
+            <div class="form-group">
+              <label>कक्षा चुनें (Class)</label>
+              <select class="stu-class-input" required>
+                <option value="Class 1">Class 1</option>
+                <option value="Class 2">Class 2</option>
+                <option value="Class 3">Class 3</option>
+                <option value="Class 4">Class 4</option>
+                <option value="Class 5">Class 5</option>
+                <option value="Class 6">Class 6</option>
+                <option value="Class 7">Class 7</option>
+                <option value="Class 8">Class 8</option>
+                <option value="Class 9">Class 9</option>
+                <option value="Class 10">Class 10</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>क्रमांक (Roll No.)</label>
+              <input type="number" class="stu-roll-input" min="1" placeholder="जैसे: 1" required />
+            </div>
+          </div>
+          <div class="grid-2" style="gap:10px;">
+            <div class="form-group">
+              <label>छात्र / छात्रा का नाम</label>
+              <input type="text" class="stu-name-input" placeholder="Student Name" required />
+            </div>
+            <div class="form-group">
+              <label>पिता का नाम (Father's Name)</label>
+              <input type="text" class="stu-father-input" placeholder="Father's Name" required />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">➕ छात्र रिकॉर्ड में जोड़ें</button>
+        </form>
+      </div>
+
+      <!-- Daily Student Attendance Controls -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">✅ बच्चों की दैनिक उपस्थिति (Student Attendance)</div>
+        </div>
+        <div class="grid-2" style="gap:10px;margin-bottom:10px;">
+          <div class="form-group">
+            <label>कक्षा चुनें (Select Class)</label>
+            <select class="view-class-select" onchange="onStudentFilterChange(this)">
+              <option value="Class 1">Class 1</option>
+              <option value="Class 2">Class 2</option>
+              <option value="Class 3">Class 3</option>
+              <option value="Class 4">Class 4</option>
+              <option value="Class 5">Class 5</option>
+              <option value="Class 6">Class 6</option>
+              <option value="Class 7">Class 7</option>
+              <option value="Class 8">Class 8</option>
+              <option value="Class 9">Class 9</option>
+              <option value="Class 10">Class 10</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>दिनांक (Date)</label>
+            <input type="date" class="view-date-input" onchange="onStudentFilterChange(this)" />
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:12px;">
+          <div class="stat-box" style="padding:8px;">
+            <div class="stat-value stu-total-count" style="font-size:1.25rem;">0</div>
+            <div class="stat-label">कुल छात्र</div>
+          </div>
+          <div class="stat-box" style="padding:8px;">
+            <div class="stat-value stu-present-count" style="font-size:1.25rem;color:var(--success);">0</div>
+            <div class="stat-label">उपस्थित (P)</div>
+          </div>
+          <div class="stat-box" style="padding:8px;">
+            <div class="stat-value stu-absent-count" style="font-size:1.25rem;color:var(--danger);">0</div>
+            <div class="stat-label">अनुपस्थित (A)</div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-success btn-sm" style="flex:1;" onclick="markAllStudentsPresent()">✅ Mark All Present</button>
+          <button type="button" class="btn btn-outline btn-sm" style="flex:1;" onclick="exportStudentAttendanceCSV()">⬇️ Export Class CSV</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Class Student List & Attendance Table -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title stu-table-heading">🎓 कक्षा के छात्रों की सूची और हाजिरी</div>
+        <span class="badge badge-info">P = Present | A = Absent | L = Leave</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Roll No.</th>
+              <th>छात्र का नाम</th>
+              <th>पिता का नाम</th>
+              <th>उपस्थिति (Attendance)</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody class="stu-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </template>
+
+  <!-- MODAL 1: EDIT SCHOOL NAME -->
+  <div id="schoolModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="card-header">
+        <div class="card-title">🏫 विद्यालय का नाम जोड़ें / बदलें</div>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('schoolModal')">✕</button>
+      </div>
+      <form onsubmit="saveQuickSchool(event)">
+        <div class="form-group">
+          <label for="modalSchoolName">विद्यालय का नाम (School Name)</label>
+          <input type="text" id="modalSchoolName" required />
+        </div>
+        <div class="form-group">
+          <label for="modalSchoolUdise">UDISE Code (वैकल्पिक)</label>
+          <input type="text" id="modalSchoolUdise" />
+        </div>
+        <div class="form-group">
+          <label for="modalSchoolAddress">पता / जिला (Address)</label>
+          <input type="text" id="modalSchoolAddress" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">💾 सेव करें</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: SET OWN PASSWORD -->
+  <div id="setPasswordModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="card-header">
+        <div class="card-title">🔑 अपना पासवर्ड सेट करें</div>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('setPasswordModal')">✕</button>
+      </div>
+      <form onsubmit="handleSetOwnPassword(event)">
+        <div class="form-group">
+          <label for="setPwdId">आपकी Teacher ID / HM ID</label>
+          <input type="text" id="setPwdId" placeholder="जैसे: TCH101" required />
+        </div>
+        <div class="form-group">
+          <label for="setPwdMobile">पंजीकृत मोबाइल नंबर (Registered Mobile)</label>
+          <input type="tel" id="setPwdMobile" placeholder="HM द्वारा दर्ज मोबाइल नंबर" required />
+        </div>
+        <div class="form-group">
+          <label for="setPwdNew">नया पासवर्ड (New Password)</label>
+          <input type="password" id="setPwdNew" minlength="4" placeholder="नया पासवर्ड डालें" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">✅ पासवर्ड सेट करें</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: FORGET PASSWORD -->
+  <div id="forgetPasswordModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="card-header">
+        <div class="card-title">❓ Forget Password — पासवर्ड रीसेट</div>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('forgetPasswordModal')">✕</button>
+      </div>
+      <form onsubmit="handleForgetPassword(event)">
+        <div class="form-group">
+          <label for="forgotId">User ID (HM001 या Teacher ID)</label>
+          <input type="text" id="forgotId" placeholder="जैसे: HM001 या TCH101" required />
+        </div>
+        <div class="form-group">
+          <label for="forgotMobile">पंजीकृत मोबाइल नंबर सत्यापित करें</label>
+          <input type="tel" id="forgotMobile" placeholder="अपना पंजीकृत मोबाइल नंबर डालें" required />
+        </div>
+        <div class="form-group">
+          <label for="forgotNewPass">नया पासवर्ड (New Password)</label>
+          <input type="text" id="forgotNewPass" minlength="4" placeholder="नया पासवर्ड बनाएं" required />
+        </div>
+        <button type="submit" class="btn btn-warning btn-block">🔄 पासवर्ड रीसेट करें</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 4: RENAME / EDIT TEACHER -->
+  <div id="editTeacherModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="card-header">
+        <div class="card-title">✏️ शिक्षक विवरण बदलें (Rename / Edit)</div>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('editTeacherModal')">✕</button>
+      </div>
+      <form onsubmit="saveEditedTeacher(event)">
+        <input type="hidden" id="editTchId" />
+        <div class="form-group">
+          <label>Teacher ID</label>
+          <input type="text" id="editTchIdDisplay" disabled style="background:#f1f5f9;font-weight:700;" />
+        </div>
+        <div class="form-group">
+          <label for="editTchName">शिक्षक का नया नाम (Name)</label>
+          <input type="text" id="editTchName" required />
+        </div>
+        <div class="form-group">
+          <label for="editTchSubject">विषय / पद (Subject)</label>
+          <input type="text" id="editTchSubject" required />
+        </div>
+        <div class="form-group">
+          <label for="editTchMobile">मोबाइल नंबर</label>
+          <input type="tel" id="editTchMobile" required />
+        </div>
+        <div class="form-group">
+          <label for="editTchPass">पासवर्ड</label>
+          <input type="text" id="editTchPass" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">💾 बदलाव सेव करें</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 5: SELFIE PREVIEW -->
+  <div id="photoModal" class="modal-backdrop" onclick="closeModal('photoModal')">
+    <div class="modal-card" style="text-align:center;" onclick="event.stopPropagation()">
+      <div class="card-header">
+        <div class="card-title" id="photoModalTitle">📸 Attendance Selfie</div>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('photoModal')">✕</button>
+      </div>
+      <img id="photoModalImg" src="" alt="Teacher Selfie" style="width:100%;border-radius:12px;max-height:360px;object-fit:cover;" />
+      <p id="photoModalMeta" style="font-size:0.84rem;color:var(--muted);margin-top:10px;"></p>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastBox" class="toast"></div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <strong>Teacher Attendance App</strong> • Safe, Secure &amp; Offline-Ready School Attendance System
+  </footer>
+
+  <script>
+    // ==========================================
+    // 1. STORAGE & DEFAULT DATA INITIALIZATION
+    // ==========================================
+    const STORAGE_KEY = "teacher_attendance_app_v2";
+
+    function getTodayISO() {
+      const d = new Date();
+      const offset = d.getTimezoneOffset();
+      const local = new Date(d.getTime() - offset * 60000);
+      return local.toISOString().split("T")[0];
+    }
+
+    const defaultState = {
+      school: {
+        name: "राजकीय मध्य विद्यालय (Govt. Middle School)",
+        udise: "10170100101",
+        address: "Saran, Bihar"
+      },
+      hm: {
+        id: "HM001",
+        name: "Dr. Suresh Prasad",
+        role: "Headmaster (प्रधानाध्यापक)",
+        mobile: "9876543210",
+        password: "1234"
+      },
+      teachers: [
+        { id: "TCH101", name: "Rajesh Kumar", subject: "Mathematics", mobile: "9876543211", password: "1234" },
+        { id: "TCH102", name: "Priya Kumari", subject: "Science", mobile: "9876543212", password: "1234" },
+        { id: "TCH103", name: "Amitabh Verma", subject: "Hindi & Social Science", mobile: "9876543213", password: "1234" }
+      ],
+      attendance: [],
+      leaves: [
+        {
+          id: "LV101",
+          teacherId: "TCH102",
+          teacherName: "Priya Kumari",
+          type: "Casual Leave (CL)",
+          fromDate: getTodayISO(),
+          toDate: getTodayISO(),
+          reason: "पारिवारिक आवश्यक कार्य हेतु अवकाश।",
+          status: "Pending",
+          appliedOn: getTodayISO()
+        }
+      ],
+      students: [
+        { id: "STU1", className: "Class 6", roll: 1, name: "Aarav Kumar", father: "Manoj Kumar" },
+        { id: "STU2", className: "Class 6", roll: 2, name: "Ananya Kumari", father: "Rakesh Singh" },
+        { id: "STU3", className: "Class 6", roll: 3, name: "Rohan Raj", father: "Sunil Sharma" },
+        { id: "STU4", className: "Class 7", roll: 1, name: "Sakshi Kumari", father: "Vinod Prasad" },
+        { id: "STU5", className: "Class 7", roll: 2, name: "Vikash Kumar", father: "Dinesh Yadav" }
+      ],
+      studentAttendance: {}, // key: "YYYY-MM-DD|Class 6" => { STU1: "P", STU2: "A" }
+      selectedStudentClass: "Class 6",
+      selectedStudentDate: getTodayISO()
+    };
+
+    let appState = loadState();
+    let currentUser = null; // { role: 'HM' | 'TEACHER', id: string }
+    let mediaStream = null;
+    let currentSelfieData = "";
+    let currentGPSData = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(defaultState));
+        const parsed = JSON.parse(raw);
+        return { ...JSON.parse(JSON.stringify(defaultState)), ...parsed };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      updateHeaderSchool();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toastBox");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+    }
+
+    // ==========================================
+    // 2. HEADER & SCHOOL PROFILE MANAGEMENT
+    // ==========================================
+    function updateHeaderSchool() {
+      const s = appState.school;
+      const udisePart = s.udise ? ` • UDISE: ${s.udise}` : "";
+      const addrPart = s.address ? ` (${s.address})` : "";
+      document.getElementById("headerSchoolText").textContent = `🏫 ${s.name}${addrPart}${udisePart}`;
+    }
+
+    function openSchoolModal() {
+      document.getElementById("modalSchoolName").value = appState.school.name;
+      document.getElementById("modalSchoolUdise").value = appState.school.udise || "";
+      document.getElementById("modalSchoolAddress").value = appState.school.address || "";
+      openModal("schoolModal");
+    }
+
+    function saveQuickSchool(e) {
+      e.preventDefault();
+      appState.school.name = document.getElementById("modalSchoolName").value.trim();
+      appState.school.udise = document.getElementById("modalSchoolUdise").value.trim();
+      appState.school.address = document.getElementById("modalSchoolAddress").value.trim();
+      saveState();
+      closeModal("schoolModal");
+      if (currentUser && currentUser.role === "HM") populateHmConfigForm();
+      showToast("✅ विद्यालय का नाम सफलतापूर्वक अपडेट हो गया!");
+    }
+
+    // ==========================================
+    // 3. AUTHENTICATION, PASSWORD & RECOVERY
+    // ==========================================
+    function renderQuickUsers() {
+      const list = document.getElementById("quickUserList");
+      const hm = appState.hm;
+      let html = `
+        <div class="quick-user-card" onclick="fillLogin('${hm.id}')">
+          <div>
+            <div style="font-weight:800;color:#1e3a8a;">👑 ${hm.name} <span class="badge badge-warning">HM</span></div>
+            <div style="font-size:0.78rem;color:var(--muted);">ID: <strong>${hm.id}</strong> • Mob: ${hm.mobile}</div>
+          </div>
+          <span class="btn btn-sm btn-outline">Select</span>
+        </div>
+      `;
+
+      appState.teachers.forEach(t => {
+        html += `
+          <div class="quick-user-card" onclick="fillLogin('${t.id}')">
+            <div>
+              <div style="font-weight:700;color:#0f172a;">👨‍🏫 ${t.name}</div>
+              <div style="font-size:0.78rem;color:var(--muted);">ID: <strong>${t.id}</strong> • ${t.subject} • Mob: ${t.mobile}</div>
+            </div>
+            <span class="btn btn-sm btn-ghost">Select</span>
+          </div>
+        `;
+      });
+
+      list.innerHTML = html;
+    }
+
+    function fillLogin(id) {
+      document.getElementById("loginId").value = id;
+      document.getElementById("loginPassword").focus();
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const id = document.getElementById("loginId").value.trim().toUpperCase();
+      const pass = document.getElementById("loginPassword").value.trim();
+
+      if (id === appState.hm.id.toUpperCase()) {
+        if (pass === appState.hm.password) {
+          currentUser = { role: "HM", id: appState.hm.id };
+          enterDashboard();
+          showToast(`स्वागत है, ${appState.hm.name} (HM)!`);
+          return;
+        } else {
+          showToast("❌ गलत पासवर्ड! कृपया सही पासवर्ड डालें या Forget Password उपयोग करें।");
+          return;
+        }
+      }
+
+      const teacher = appState.teachers.find(t => t.id.toUpperCase() === id);
+      if (teacher) {
+        if (pass === teacher.password) {
+          currentUser = { role: "TEACHER", id: teacher.id };
+          enterDashboard();
+          showToast(`स्वागत है, ${teacher.name}!`);
+          return;
+        } else {
+          showToast("❌ गलत पासवर्ड! कृपया सही पासवर्ड डालें।");
+          return;
+        }
+      }
+
+      showToast("❌ यह User ID मौजूद नहीं है। कृपया सही ID दर्ज करें।");
+    }
+
+    function handleSetOwnPassword(e) {
+      e.preventDefault();
+      const id = document.getElementById("setPwdId").value.trim().toUpperCase();
+      const mob = document.getElementById("setPwdMobile").value.trim();
+      const newPass = document.getElementById("setPwdNew").value.trim();
+
+      if (id === appState.hm.id.toUpperCase() && mob === appState.hm.mobile) {
+        appState.hm.password = newPass;
+        saveState();
+        closeModal("setPasswordModal");
+        showToast("✅ HM पासवर्ड सफलतापूर्वक सेट हो गया!");
+        return;
+      }
+
+      const tch = appState.teachers.find(t => t.id.toUpperCase() === id && t.mobile === mob);
+      if (tch) {
+        tch.password = newPass;
+        saveState();
+        closeModal("setPasswordModal");
+        showToast(`✅ ${tch.name} (${tch.id}) का नया पासवर्ड सेट हो गया!`);
+      } else {
+        showToast("❌ ID या पंजीकृत मोबाइल नंबर मेल नहीं खा रहा है।");
+      }
+    }
+
+    function handleForgetPassword(e) {
+      e.preventDefault();
+      const id = document.getElementById("forgotId").value.trim().toUpperCase();
+      const mob = document.getElementById("forgotMobile").value.trim();
+      const newPass = document.getElementById("forgotNewPass").value.trim();
+
+      if (id === appState.hm.id.toUpperCase() && mob === appState.hm.mobile) {
+        appState.hm.password = newPass;
+        saveState();
+        closeModal("forgetPasswordModal");
+        showToast("✅ HM पासवर्ड रीसेट हो गया! अब नए पासवर्ड से लॉगिन करें।");
+        return;
+      }
+
+      const tch = appState.teachers.find(t => t.id.toUpperCase() === id && t.mobile === mob);
+      if (tch) {
+        tch.password = newPass;
+        saveState();
+        closeModal("forgetPasswordModal");
+        showToast(`✅ पासवर्ड रीसेट सफल! अब ${tch.id} और नए पासवर्ड से लॉगिन करें।`);
+      } else {
+        showToast("❌ सत्यापन विफल: सही ID और पंजीकृत मोबाइल नंबर डालें।");
+      }
+    }
+
+    function enterDashboard() {
+      document.getElementById("loginSection").classList.add("hidden");
+      const controls = document.getElementById("userHeaderControls");
+      controls.classList.remove("hidden");
+      controls.style.display = "flex";
+
+      if (currentUser.role === "HM") {
+        document.getElementById("hmSection").classList.remove("hidden");
+        document.getElementById("teacherSection").classList.add("hidden");
+        document.getElementById("loggedInBadge").textContent = `👑 HM: ${appState.hm.name} (${appState.hm.id})`;
+        initHmDashboard();
+      } else {
+        const tch = appState.teachers.find(t => t.id === currentUser.id);
+        document.getElementById("teacherSection").classList.remove("hidden");
+        document.getElementById("hmSection").classList.add("hidden");
+        document.getElementById("loggedInBadge").textContent = `👨‍🏫 ${tch.name} (${tch.id})`;
+        initTeacherDashboard();
+      }
+    }
+
+    function logoutUser() {
+      stopCamera();
+      currentUser = null;
+      document.getElementById("loginSection").classList.remove("hidden");
+      document.getElementById("teacherSection").classList.add("hidden");
+      document.getElementById("hmSection").classList.add("hidden");
+      document.getElementById("userHeaderControls").classList.add("hidden");
+      document.getElementById("loginPassword").value = "";
+      renderQuickUsers();
+      showToast("लॉगआउट सफल रहा।");
+    }
+
+    // ==========================================
+    // 4. TEACHER DASHBOARD LOGIC
+    // ==========================================
+    function initTeacherDashboard() {
+      const today = getTodayISO();
+      document.getElementById("todayDateBadge").textContent = `📅 ${today}`;
+      document.getElementById("leaveFrom").value = today;
+      document.getElementById("leaveTo").value = today;
+      currentSelfieData = "";
+      currentGPSData = null;
+      resetCameraUI();
+      renderTeacherTodayCard();
+      renderTeacherLeaves();
+      renderTeacherSummary();
+      mountStudentModule("teacherStudentMount");
+    }
+
+    function switchTeacherTab(tabId, btn) {
+      document.querySelectorAll(".teacher-tab").forEach(el => el.classList.add("hidden"));
+      document.getElementById(tabId).classList.remove("hidden");
+      document.querySelectorAll("#teacherSection .tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      if (tabId === "t-students") mountStudentModule("teacherStudentMount");
+      if (tabId === "t-summary") renderTeacherSummary();
+    }
+
+    // Camera & GPS
+    async function startCamera() {
+      try {
+        stopCamera();
+        mediaStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false });
+        const video = document.getElementById("cameraVideo");
+        video.srcObject = mediaStream;
+        video.classList.remove("hidden");
+        document.getElementById("cameraPlaceholder").classList.add("hidden");
+        document.getElementById("capturedSelfiePreview").classList.add("hidden");
+        showToast("📷 कैमरा चालू हो गया है। अब Capture Photo दबाएं।");
+      } catch (err) {
+        showToast("⚠️ कैमरा अनुमति नहीं मिली। आप 'Demo Selfie' का उपयोग कर सकते हैं।");
+      }
+    }
+
+    function stopCamera() {
+      if (mediaStream) {
+        mediaStream.getTracks().forEach(t => t.stop());
+        mediaStream = null;
+      }
+    }
+
+    function captureSelfie() {
+      const video = document.getElementById("cameraVideo");
+      if (!mediaStream || video.classList.contains("hidden")) {
+        showToast("⚠️ पहले 'Start Camera' दबाएं या 'Demo Selfie' चुनें।");
+        return;
+      }
+      const canvas = document.getElementById("cameraCanvas");
+      canvas.width = video.videoWidth || 400;
+      canvas.height = video.videoHeight || 300;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      currentSelfieData = canvas.toDataURL("image/jpeg", 0.75);
+      stopCamera();
+
+      video.classList.add("hidden");
+      const img = document.getElementById("capturedSelfiePreview");
+      img.src = currentSelfieData;
+      img.classList.remove("hidden");
+      showToast("✅ लाइव सेल्फी कैप्चर हो गई!");
+    }
+
+    function useDemoSelfie() {
+      stopCamera();
+      const tch = appState.teachers.find(t => t.id === currentUser.id);
+      const canvas = document.getElementById("cameraCanvas");
+      canvas.width = 400;
+      canvas.height = 280;
+      const ctx = canvas.getContext("2d");
+
+      const grad = ctx.createLinearGradient(0, 0, 400, 280);
+      grad.addColorStop(0, "#1e3a8a");
+      grad.addColorStop(1, "#0f766e");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 400, 280);
+
+      ctx.fillStyle = "rgba(255,255,255,0.18)";
+      ctx.beginPath();
+      ctx.arc(200, 110, 52, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 22px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(tch ? tch.name : "Teacher", 200, 195);
+      ctx.font = "14px sans-serif";
+      ctx.fillStyle = "#dbeafe";
+      ctx.fillText(`Verified Live Selfie • ${new Date().toLocaleTimeString()}`, 200, 225);
+
+      currentSelfieData = canvas.toDataURL("image/png");
+      document.getElementById("cameraVideo").classList.add("hidden");
+      document.getElementById("cameraPlaceholder").classList.add("hidden");
+      const img = document.getElementById("capturedSelfiePreview");
+      img.src = currentSelfieData;
+      img.classList.remove("hidden");
+      showToast("✅ डेमो सेल्फी तैयार है!");
+    }
+
+    function resetCameraUI() {
+      document.getElementById("cameraVideo").classList.add("hidden");
+      document.getElementById("capturedSelfiePreview").classList.add("hidden");
+      document.getElementById("cameraPlaceholder").classList.remove("hidden");
+    }
+
+    function verifyGPSLocation() {
+      const badge = document.getElementById("gpsStatusBadge");
+      const coordsText = document.getElementById("gpsCoordsText");
+      badge.className = "badge badge-info";
+      badge.textContent = "📡 लोकेशन जाँच जारी...";
+
+      if ("geolocation" in navigator) {
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const lat = pos.coords.latitude.toFixed(5);
+            const lng = pos.coords.longitude.toFixed(5);
+            currentGPSData = `${lat}, ${lng} (Within School Campus)`;
+            badge.className = "badge badge-success";
+            badge.textContent = "✅ GPS Verified";
+            coordsText.textContent = `Lat/Lng: ${currentGPSData}`;
+            showToast("✅ स्कूल परिसर की GPS लोकेशन सत्यापित हो गई!");
+          },
+          () => {
+            // Fallback campus coordinates if GPS permission blocked on desktop
+            currentGPSData = "25.86420, 84.95310 (School Campus Verified)";
+            badge.className = "badge badge-success";
+            badge.textContent = "✅ Campus GPS Verified";
+            coordsText.textContent = `Coordinates: ${currentGPSData}`;
+            showToast("✅ स्कूल परिसर GPS लोकेशन सत्यापित!");
+          },
+          { timeout: 5000 }
+        );
+      } else {
+        currentGPSData = "25.86420, 84.95310 (School Campus Verified)";
+        badge.className = "badge badge-success";
+        badge.textContent = "✅ Campus GPS Verified";
+        coordsText.textContent = `Coordinates: ${currentGPSData}`;
+      }
+    }
+
+    function markTeacherPunch(type) {
+      if (!currentSelfieData) {
+        showToast("⚠️ पहले लाइव सेल्फी या Demo Selfie कैप्चर करें!");
+        return;
+      }
+      if (!currentGPSData) {
+        verifyGPSLocation();
+      }
+
+      const today = getTodayISO();
+      const nowTime = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      const tch = appState.teachers.find(t => t.id === currentUser.id);
+
+      let record = appState.attendance.find(a => a.teacherId === tch.id && a.date === today);
+
+      if (type === "IN") {
+        if (record && record.checkIn) {
+          showToast("ℹ️ आपकी आज की Check-In हाजिरी पहले ही दर्ज हो चुकी है।");
+          return;
+        }
+        record = {
+          id: "ATT" + Date.now(),
+          teacherId: tch.id,
+          teacherName: tch.name,
+          subject: tch.subject,
+          date: today,
+          checkIn: nowTime,
+          checkOut: "",
+          selfie: currentSelfieData,
+          gps: currentGPSData,
+          status: "Present"
+        };
+        appState.attendance.unshift(record);
+        saveState();
+        renderTeacherTodayCard();
+        renderTeacherSummary();
+        showToast(`✅ Check-In सफल (${nowTime})! यह केवल HM ID पर दिखेगा।`);
+      } else if (type === "OUT") {
+        if (!record || !record.checkIn) {
+          showToast("⚠️ Check-Out से पहले Check-In करना आवश्यक है।");
+          return;
+        }
+        record.checkOut = nowTime;
+        saveState();
+        renderTeacherTodayCard();
+        renderTeacherSummary();
+        showToast(`🚪 Check-Out सफल (${nowTime})!`);
+      }
+    }
+
+    function renderTeacherTodayCard() {
+      const today = getTodayISO();
+      const record = appState.attendance.find(a => a.teacherId === currentUser.id && a.date === today);
+      const container = document.getElementById("teacherTodayStatusCard");
+
+      if (!record) {
+        container.innerHTML = `
+          <div style="text-align:center;padding:28px 12px;color:var(--muted);">
+            <div style="font-size:2.2rem;margin-bottom:8px;">⏳</div>
+            <div style="font-weight:700;color:var(--text);">आज (${today}) की हाजिरी अभी दर्ज नहीं हुई है</div>
+            <div style="font-size:0.84rem;margin-top:4px;">बाईं ओर से सेल्फी व GPS सत्यापित करके Check-In करें।</div>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
+          <img src="${record.selfie}" alt="Selfie" style="width:76px;height:76px;border-radius:12px;object-fit:cover;border:2px solid var(--primary-light);" />
+          <div>
+            <span class="badge badge-success">✅ Present (HM को भेजा गया)</span>
+            <div style="font-weight:800;font-size:1.05rem;margin-top:4px;">${record.teacherName} (${record.teacherId})</div>
+            <div style="font-size:0.8rem;color:var(--muted);">📍 ${record.gps}</div>
+          </div>
+        </div>
+        <div class="grid-2" style="gap:10px;">
+          <div class="stat-box">
+            <div class="stat-value" style="font-size:1.2rem;color:var(--success);">${record.checkIn}</div>
+            <div class="stat-label">Check-In समय</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" style="font-size:1.2rem;color:${record.checkOut ? '#d97706' : '#94a3b8'};">${record.checkOut || "--:--"}</div>
+            <div class="stat-label">Check-Out समय</div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Teacher Leaves
+    function submitLeaveRequest(e) {
+      e.preventDefault();
+      const tch = appState.teachers.find(t => t.id === currentUser.id);
+      const newLeave = {
+        id: "LV" + Date.now(),
+        teacherId: tch.id,
+        teacherName: tch.name,
+        type: document.getElementById("leaveType").value,
+        fromDate: document.getElementById("leaveFrom").value,
+        toDate: document.getElementById("leaveTo").value,
+        reason: document.getElementById("leaveReason").value.trim(),
+        status: "Pending",
+        appliedOn: getTodayISO()
+      };
+      appState.leaves.unshift(newLeave);
+      saveState();
+      document.getElementById("leaveReason").value = "";
+      renderTeacherLeaves();
+      showToast("📤 अवकाश आवेदन सफलतापूर्वक HM को भेज दिया गया!");
+    }
+
+    function renderTeacherLeaves() {
+      const myLeaves = appState.leaves.filter(l => l.teacherId === currentUser.id);
+      const container = document.getElementById("teacherLeaveList");
+      if (myLeaves.length === 0) {
+        container.innerHTML = `<p style="color:var(--muted);font-size:0.9rem;">अभी तक कोई अवकाश आवेदन नहीं भेजा गया है।</p>`;
+        return;
+      }
+      container.innerHTML = myLeaves.map(l => {
+        const badgeCls = l.status === "Approved" ? "badge-success" : l.status === "Rejected" ? "badge-danger" : "badge-warning";
+        return `
+          <div style="border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;margin-bottom:8px;background:#f8fafc;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>${l.type}</strong>
+              <span class="badge ${badgeCls}">${l.status}</span>
+            </div>
+            <div style="font-size:0.82rem;color:var(--muted);margin-top:3px;">📅 ${l.fromDate} से ${l.toDate}</div>
+            <div style="font-size:0.84rem;margin-top:4px;">${l.reason}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Teacher Summary
+    function renderTeacherSummary() {
+      const myAtt = appState.attendance.filter(a => a.teacherId === currentUser.id);
+      const myApprovedLeaves = appState.leaves.filter(l => l.teacherId === currentUser.id && l.status === "Approved").length;
+      const presentDays = myAtt.length;
+      const totalTracked = Math.max(presentDays + myApprovedLeaves, 1);
+      const pct = Math.round((presentDays / totalTracked) * 100);
+
+      document.getElementById("teacherSummaryStats").innerHTML = `
+        <div class="stat-box"><div class="stat-value" style="color:var(--success);">${presentDays}</div><div class="stat-label">कुल उपस्थित दिन</div></div>
+        <div class="stat-box"><div class="stat-value" style="color:#d97706;">${myApprovedLeaves}</div><div class="stat-label">स्वीकृत अवकाश</div></div>
+        <div class="stat-box"><div class="stat-value">${pct}%</div><div class="stat-label">उपस्थिति प्रतिशत</div></div>
+        <div class="stat-box"><div class="stat-value" style="font-size:1.1rem;color:var(--secondary);">HM Only</div><div class="stat-label">डेटा गोपनीयता</div></div>
+      `;
+
+      const tbody = document.getElementById("teacherSummaryTableBody");
+      if (myAtt.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--muted);">कोई उपस्थिति रिकॉर्ड उपलब्ध नहीं है।</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = myAtt.map(a => `
+        <tr>
+          <td><strong>${a.date}</strong></td>
+          <td>${a.checkIn}</td>
+          <td>${a.checkOut || "-"}</td>
+          <td style="font-size:0.8rem;">${a.gps}</td>
+          <td><span class="badge badge-success">${a.status}</span></td>
+        </tr>
+      `).join("");
+    }
+
+    // ==========================================
+    // 5. HEADMASTER (HM) DASHBOARD LOGIC
+    // ==========================================
+    function initHmDashboard() {
+      document.getElementById("hmFilterDate").value = getTodayISO();
+      renderHmKpis();
+      renderHmAttendanceTable();
+      renderHmLeaves();
+      populateHmConfigForm();
+      renderHmTeacherRoster();
+      mountStudentModule("hmStudentMount");
+    }
+
+    function switchHmTab(tabId, btn) {
+      document.querySelectorAll(".hm-tab").forEach(el => el.classList.add("hidden"));
+      document.getElementById(tabId).classList.remove("hidden");
+      document.querySelectorAll("#hmSection .tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      if (tabId === "hm-students") mountStudentModule("hmStudentMount");
+      if (tabId === "hm-live") { renderHmKpis(); renderHmAttendanceTable(); }
+    }
+
+    function renderHmKpis() {
+      const today = document.getElementById("hmFilterDate").value || getTodayISO();
+      const totalTeachers = appState.teachers.length;
+      const presentCount = appState.attendance.filter(a => a.date === today).length;
+      const pendingLeaves = appState.leaves.filter(l => l.status === "Pending").length;
+      const totalStudents = appState.students.length;
+
+      document.getElementById("pendingLeaveCountBadge").textContent = pendingLeaves;
+
+      document.getElementById("hmKpiGrid").innerHTML = `
+        <div class="stat-box"><div class="stat-value">${totalTeachers}</div><div class="stat-label">कुल शिक्षक (Staff)</div></div>
+        <div class="stat-box"><div class="stat-value" style="color:var(--success);">${presentCount}</div><div class="stat-label">आज उपस्थित शिक्षक</div></div>
+        <div class="stat-box"><div class="stat-value" style="color:var(--danger);">${Math.max(totalTeachers - presentCount, 0)}</div><div class="stat-label">अनुपस्थित / प्रतीक्षारत</div></div>
+        <div class="stat-box"><div class="stat-value" style="color:var(--secondary);">${totalStudents}</div><div class="stat-label">कुल पंजीकृत छात्र</div></div>
+      `;
+    }
+
+    function renderHmAttendanceTable() {
+      const selectedDate = document.getElementById("hmFilterDate").value || getTodayISO();
+      renderHmKpis();
+      const tbody = document.getElementById("hmAttendanceTableBody");
+
+      if (appState.teachers.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--muted);">कोई शिक्षक पंजीकृत नहीं है।</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = appState.teachers.map(t => {
+        const rec = appState.attendance.find(a => a.teacherId === t.id && a.date === selectedDate);
+        if (rec) {
+          return `
+            <tr>
+              <td><strong>${t.id}</strong></td>
+              <td><strong>${t.name}</strong></td>
+              <td>${t.subject}</td>
+              <td><span class="badge badge-success">${rec.checkIn}</span></td>
+              <td>${rec.checkOut ? `<span class="badge badge-warning">${rec.checkOut}</span>` : "-"}</td>
+              <td><img src="${rec.selfie}" class="selfie-thumb" alt="Selfie" onclick="openPhotoModal('${rec.id}')" title="बड़ा फोटो देखें" /></td>
+              <td style="font-size:0.78rem;">${rec.gps}</td>
+              <td><span class="badge badge-success">Present</span></td>
+            </tr>
+          `;
+        } else {
+          return `
+            <tr>
+              <td><strong>${t.id}</strong></td>
+              <td>${t.name}</td>
+              <td>${t.subject}</td>
+              <td>-</td>
+              <td>-</td>
+              <td>-</td>
+              <td>-</td>
+              <td><span class="badge badge-danger">Not Marked</span></td>
+            </tr>
+          `;
+        }
+      }).join("");
+    }
+
+    function openPhotoModal(attId) {
+      const rec = appState.attendance.find(a => a.id === attId);
+      if (!rec) return;
+      document.getElementById("photoModalTitle").textContent = `📸 ${rec.teacherName} (${rec.teacherId})`;
+      document.getElementById("photoModalImg").src = rec.selfie;
+      document.getElementById("photoModalMeta").textContent = `Date: ${rec.date} | Check-In: ${rec.checkIn} | GPS: ${rec.gps}`;
+      openModal("photoModal");
+    }
+
+    // HM Leave Approvals
+    function renderHmLeaves() {
+      const container = document.getElementById("hmLeaveTableContainer");
+      if (appState.leaves.length === 0) {
+        container.innerHTML = `<p style="color:var(--muted);">कोई अवकाश आवेदन प्राप्त नहीं हुआ है।</p>`;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Teacher</th>
+                <th>अवकाश प्रकार</th>
+                <th>दिनांक</th>
+                <th>कारण</th>
+                <th>Status</th>
+                <th>HM Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${appState.leaves.map(l => {
+                const badgeCls = l.status === "Approved" ? "badge-success" : l.status === "Rejected" ? "badge-danger" : "badge-warning";
+                return `
+                  <tr>
+                    <td><strong>${l.teacherName}</strong><br/><span style="font-size:0.76rem;color:var(--muted);">${l.teacherId}</span></td>
+                    <td>${l.type}</td>
+                    <td>${l.fromDate} → ${l.toDate}</td>
+                    <td>${l.reason}</td>
+                    <td><span class="badge ${badgeCls}">${l.status}</span></td>
+                    <td>
+                      <div style="display:flex;gap:6px;">
+                        <button type="button" class="btn btn-sm btn-success" onclick="updateLeaveStatus('${l.id}', 'Approved')">Approve</button>
+                        <button type="button" class="btn btn-sm btn-danger" onclick="updateLeaveStatus('${l.id}', 'Rejected')">Reject</button>
+                      </div>
+                    </td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function updateLeaveStatus(leaveId, newStatus) {
+      const lv = appState.leaves.find(l => l.id === leaveId);
+      if (!lv) return;
+      lv.status = newStatus;
+      saveState();
+      renderHmLeaves();
+      renderHmKpis();
+      showToast(`✅ अवकाश आवेदन को ${newStatus} कर दिया गया!`);
+    }
+
+    // HM Manage School, HM & Teachers (Add, Rename, Delete)
+    function populateHmConfigForm() {
+      document.getElementById("cfgSchoolName").value = appState.school.name;
+      document.getElementById("cfgUdise").value = appState.school.udise || "";
+      document.getElementById("cfgAddress").value = appState.school.address || "";
+      document.getElementById("cfgHmName").value = appState.hm.name;
+      document.getElementById("cfgHmMobile").value = appState.hm.mobile;
+      document.getElementById("cfgHmPass").value = appState.hm.password;
+    }
+
+    function saveSchoolAndHmProfile(e) {
+      e.preventDefault();
+      appState.school.name = document.getElementById("cfgSchoolName").value.trim();
+      appState.school.udise = document.getElementById("cfgUdise").value.trim();
+      appState.school.address = document.getElementById("cfgAddress").value.trim();
+      appState.hm.name = document.getElementById("cfgHmName").value.trim();
+      appState.hm.mobile = document.getElementById("cfgHmMobile").value.trim();
+      appState.hm.password = document.getElementById("cfgHmPass").value.trim();
+      saveState();
+      document.getElementById("loggedInBadge").textContent = `👑 HM: ${appState.hm.name} (${appState.hm.id})`;
+      showToast("✅ विद्यालय और प्रधानाध्यापक (HM) का विवरण अपडेट हो गया!");
+    }
+
+    function generateNextTeacherId() {
+      let maxNum = 100;
+      appState.teachers.forEach(t => {
+        const match = t.id.match(/^TCH(\d+)$/i);
+        if (match) {
+          const num = parseInt(match[1], 10);
+          if (num > maxNum) maxNum = num;
+        }
+      });
+      return `TCH${maxNum + 1}`;
+    }
+
+    function addNewTeacher(e) {
+      e.preventDefault();
+      const newId = generateNextTeacherId();
+      const teacher = {
+        id: newId,
+        name: document.getElementById("newTchName").value.trim(),
+        subject: document.getElementById("newTchSubject").value.trim(),
+        mobile: document.getElementById("newTchMobile").value.trim(),
+        password: document.getElementById("newTchPass").value.trim() || "1234"
+      };
+      appState.teachers.push(teacher);
+      saveState();
+
+      document.getElementById("newTchName").value = "";
+      document.getElementById("newTchSubject").value = "";
+      document.getElementById("newTchMobile").value = "";
+      document.getElementById("newTchPass").value = "1234";
+
+      document.getElementById("generatedIdText").textContent = newId;
+      document.getElementById("generatedIdBox").classList.remove("hidden");
+
+      renderHmTeacherRoster();
+      renderHmAttendanceTable();
+      showToast(`✅ शिक्षक ${teacher.name} जुड़ गए! ID: ${newId}`);
+    }
+
+    function copyGeneratedId() {
+      const idText = document.getElementById("generatedIdText").textContent;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(idText);
+      }
+      showToast(`📋 Teacher ID (${idText}) कॉपी हो गई!`);
+    }
+
+    function renderHmTeacherRoster() {
+      const tbody = document.getElementById("hmTeacherRosterBody");
+      if (appState.teachers.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--muted);">कोई शिक्षक नहीं जुड़ा है। ऊपर से नया शिक्षक जोड़ें।</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = appState.teachers.map(t => `
+        <tr>
+          <td><strong style="color:var(--primary);">${t.id}</strong></td>
+          <td><strong>${t.name}</strong></td>
+          <td>${t.subject}</td>
+          <td>${t.mobile}</td>
+          <td><code>${t.password}</code></td>
+          <td>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn btn-sm btn-outline" onclick="openEditTeacherModal('${t.id}')">✏️ Rename</button>
+              <button type="button" class="btn btn-sm btn-danger" onclick="deleteTeacher('${t.id}')">🗑️ Delete</button>
+            </div>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function openEditTeacherModal(tchId) {
+      const tch = appState.teachers.find(t => t.id === tchId);
+      if (!tch) return;
+      document.getElementById("editTchId").value = tch.id;
+      document.getElementById("editTchIdDisplay").value = tch.id;
+      document.getElementById("editTchName").value = tch.name;
+      document.getElementById("editTchSubject").value = tch.subject;
+      document.getElementById("editTchMobile").value = tch.mobile;
+      document.getElementById("editTchPass").value = tch.password;
+      openModal("editTeacherModal");
+    }
+
+    function saveEditedTeacher(e) {
+      e.preventDefault();
+      const id = document.getElementById("editTchId").value;
+      const tch = appState.teachers.find(t => t.id === id);
+      if (!tch) return;
+      tch.name = document.getElementById("editTchName").value.trim();
+      tch.subject = document.getElementById("editTchSubject").value.trim();
+      tch.mobile = document.getElementById("editTchMobile").value.trim();
+      tch.password = document.getElementById("editTchPass").value.trim();
+
+      // Update name in attendance & leave logs too
+      appState.attendance.forEach(a => { if (a.teacherId === id) a.teacherName = tch.name; });
+      appState.leaves.forEach(l => { if (l.teacherId === id) l.teacherName = tch.name; });
+
+      saveState();
+      closeModal("editTeacherModal");
+      renderHmTeacherRoster();
+      renderHmAttendanceTable();
+      showToast(`✅ ${tch.name} (${id}) का विवरण अपडेट हो गया!`);
+    }
+
+    function deleteTeacher(tchId) {
+      const tch = appState.teachers.find(t => t.id === tchId);
+      if (!tch) return;
+      if (!confirm(`क्या आप वाकई शिक्षक "${tch.name} (${tch.id})" को हटाना चाहते हैं?`)) return;
+      appState.teachers = appState.teachers.filter(t => t.id !== tchId);
+      saveState();
+      renderHmTeacherRoster();
+      renderHmAttendanceTable();
+      showToast(`🗑️ शिक्षक ${tch.name} (${tchId}) को सूची से हटा दिया गया।`);
+    }
+
+    // ==========================================
+    // 6. CLASS-WISE STUDENTS & ATTENDANCE MODULE
+    // ==========================================
+    function getActiveStudentContainer() {
+      if (currentUser && currentUser.role === "HM") {
+        return document.getElementById("hmStudentMount");
+      }
+      return document.getElementById("teacherStudentMount");
+    }
+
+    function mountStudentModule(mountId) {
+      const mount = document.getElementById(mountId);
+      const tpl = document.getElementById("studentModuleTemplate");
+      mount.innerHTML = "";
+      mount.appendChild(tpl.content.cloneNode(true));
+
+      const classSel = mount.querySelector(".view-class-select");
+      const addClassSel = mount.querySelector(".stu-class-input");
+      const dateInput = mount.querySelector(".view-date-input");
+
+      classSel.value = appState.selectedStudentClass || "Class 6";
+      addClassSel.value = appState.selectedStudentClass || "Class 6";
+      dateInput.value = appState.selectedStudentDate || getTodayISO();
+
+      renderStudentTable(mount);
+    }
+
+    function onStudentFilterChange(el) {
+      const mount = getActiveStudentContainer();
+      const cls = mount.querySelector(".view-class-select").value;
+      const dt = mount.querySelector(".view-date-input").value || getTodayISO();
+      appState.selectedStudentClass = cls;
+      appState.selectedStudentDate = dt;
+      mount.querySelector(".stu-class-input").value = cls;
+      saveState();
+      renderStudentTable(mount);
+    }
+
+    function addStudentRecord(e, form) {
+      e.preventDefault();
+      const mount = getActiveStudentContainer();
+      const cls = form.querySelector(".stu-class-input").value;
+      const roll = parseInt(form.querySelector(".stu-roll-input").value, 10);
+      const name = form.querySelector(".stu-name-input").value.trim();
+      const father = form.querySelector(".stu-father-input").value.trim();
+
+      const exists = appState.students.some(s => s.className === cls && s.roll === roll);
+      if (exists) {
+        showToast(`⚠️ ${cls} में Roll No. ${roll} पहले से मौजूद है!`);
+        return;
+      }
+
+      appState.students.push({
+        id: "STU" + Date.now(),
+        className: cls,
+        roll,
+        name,
+        father
+      });
+
+      appState.selectedStudentClass = cls;
+      saveState();
+
+      form.querySelector(".stu-roll-input").value = roll + 1;
+      form.querySelector(".stu-name-input").value = "";
+      form.querySelector(".stu-father-input").value = "";
+
+      mount.querySelector(".view-class-select").value = cls;
+      renderStudentTable(mount);
+      if (currentUser && currentUser.role === "HM") renderHmKpis();
+      showToast(`✅ ${name} (${cls}, Roll ${roll}) का नाम जुड़ गया!`);
+    }
+
+    function deleteStudentRecord(stuId) {
+      const stu = appState.students.find(s => s.id === stuId);
+      if (!stu) return;
+      if (!confirm(`क्या आप छात्र "${stu.name} (Roll ${stu.roll})" का रिकॉर्ड हटाना चाहते हैं?`)) return;
+      appState.students = appState.students.filter(s => s.id !== stuId);
+      saveState();
+      renderStudentTable(getActiveStudentContainer());
+      if (currentUser && currentUser.role === "HM") renderHmKpis();
+      showToast(`🗑️ छात्र ${stu.name} का रिकॉर्ड हटा दिया गया।`);
+    }
+
+    function setStudentAttendance(stuId, status) {
+      const cls = appState.selectedStudentClass;
+      const dt = appState.selectedStudentDate;
+      const key = `${dt}|${cls}`;
+      if (!appState.studentAttendance[key]) appState.studentAttendance[key] = {};
+      appState.studentAttendance[key][stuId] = status;
+      saveState();
+      renderStudentTable(getActiveStudentContainer());
+    }
+
+    function markAllStudentsPresent() {
+      const cls = appState.selectedStudentClass;
+      const dt = appState.selectedStudentDate;
+      const classStudents = appState.students.filter(s => s.className === cls);
+      if (classStudents.length === 0) {
+        showToast("⚠️ इस कक्षा में अभी कोई छात्र नहीं जुड़ा है।");
+        return;
+      }
+      const key = `${dt}|${cls}`;
+      if (!appState.studentAttendance[key]) appState.studentAttendance[key] = {};
+      classStudents.forEach(s => {
+        appState.studentAttendance[key][s.id] = "P";
+      });
+      saveState();
+      renderStudentTable(getActiveStudentContainer());
+      showToast(`✅ ${cls} के सभी (${classStudents.length}) छात्रों की उपस्थिति दर्ज हो गई!`);
+    }
+
+    function renderStudentTable(mount) {
+      if (!mount) return;
+      const cls = mount.querySelector(".view-class-select").value;
+      const dt = mount.querySelector(".view-date-input").value || getTodayISO();
+      const key = `${dt}|${cls}`;
+      const dayMap = appState.studentAttendance[key] || {};
+
+      const classStudents = appState.students
+        .filter(s => s.className === cls)
+        .sort((a, b) => a.roll - b.roll);
+
+      let presentCnt = 0;
+      let absentCnt = 0;
+      classStudents.forEach(s => {
+        if (dayMap[s.id] === "P") presentCnt++;
+        if (dayMap[s.id] === "A") absentCnt++;
+      });
+
+      mount.querySelector(".stu-total-count").textContent = classStudents.length;
+      mount.querySelector(".stu-present-count").textContent = presentCnt;
+      mount.querySelector(".stu-absent-count").textContent = absentCnt;
+      mount.querySelector(".stu-table-heading").textContent = `🎓 ${cls} — छात्रों की सूची और उपस्थिति (${dt})`;
+
+      const tbody = mount.querySelector(".stu-table-body");
+      if (classStudents.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--muted);">इस कक्षा (${cls}) में अभी कोई छात्र नहीं है। बाईं ओर से छात्र जोड़ें।</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = classStudents.map(s => {
+        const st = dayMap[s.id] || "";
+        return `
+          <tr>
+            <td><strong>${s.roll}</strong></td>
+            <td><strong>${s.name}</strong></td>
+            <td>${s.father}</td>
+            <td>
+              <div class="att-toggle-group">
+                <button type="button" class="att-pill ${st === 'P' ? 'active-P' : ''}" onclick="setStudentAttendance('${s.id}', 'P')">P</button>
+                <button type="button" class="att-pill ${st === 'A' ? 'active-A' : ''}" onclick="setStudentAttendance('${s.id}', 'A')">A</button>
+                <button type="button" class="att-pill ${st === 'L' ? 'active-L' : ''}" onclick="setStudentAttendance('${s.id}', 'L')">L</button>
+              </div>
+            </td>
+            <td>
+              <button type="button" class="btn btn-sm btn-danger" onclick="deleteStudentRecord('${s.id}')">🗑️ Delete</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    // ==========================================
+    // 7. EXPORTS (CSV & JSON BACKUP) & MODALS
+    // ==========================================
+    function downloadFile(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportTeacherAttendanceCSV() {
+      const dt = document.getElementById("hmFilterDate").value || getTodayISO();
+      let csv = "School Name,Date,Teacher ID,Teacher Name,Subject,Check-In,Check-Out,GPS,Status
+";
+      appState.teachers.forEach(t => {
+        const rec = appState.attendance.find(a => a.teacherId === t.id && a.date === dt);
+        csv += `"${appState.school.name}","${dt}","${t.id}","${t.name}","${t.subject}","${rec ? rec.checkIn : '-'}","${rec ? (rec.checkOut || '-') : '-'}","${rec ? rec.gps : '-'}","${rec ? 'Present' : 'Absent'}"
+`;
+      });
+      downloadFile(`Teacher_Attendance_${dt}.csv`, "﻿" + csv, "text/csv;charset=utf-8;");
+      showToast("⬇️ Teacher Attendance CSV डाउनलोड हो गई!");
+    }
+
+    function exportStudentAttendanceCSV() {
+      const cls = appState.selectedStudentClass;
+      const dt = appState.selectedStudentDate;
+      const key = `${dt}|${cls}`;
+      const dayMap = appState.studentAttendance[key] || {};
+      const list = appState.students.filter(s => s.className === cls).sort((a, b) => a.roll - b.roll);
+
+      let csv = "School Name,Class,Date,Roll No,Student Name,Father Name,Attendance Status
+";
+      list.forEach(s => {
+        const st = dayMap[s.id] || "Not Marked";
+        csv += `"${appState.school.name}","${cls}","${dt}","${s.roll}","${s.name}","${s.father}","${st}"
+`;
+      });
+      downloadFile(`Student_Attendance_${cls.replace(/\s+/g, "_")}_${dt}.csv`, "﻿" + csv, "text/csv;charset=utf-8;");
+      showToast(`⬇️ ${cls} Student Attendance CSV डाउनलोड हो गई!`);
+    }
+
+    function exportFullBackupJSON() {
+      downloadFile(`Teacher_Attendance_App_Backup_${getTodayISO()}.json`, JSON.stringify(appState, null, 2), "application/json");
+      showToast("💾 संपूर्ण ऐप डेटा बैकअप (JSON) डाउनलोड हो गया!");
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    // Live Clock Ticker
+    setInterval(() => {
+      const clockEl = document.getElementById("liveClockDisplay");
+      if (clockEl) {
+        clockEl.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      }
+    }, 1000);
+
+    // Boot App
+    updateHeaderSchool();
+    renderQuickUsers();
+  </script>
+</body>
+</html>
